@@ -17,7 +17,7 @@ export default function CaseStudyCard({ caseStudy }: { caseStudy: CaseStudy }) {
       <div className="flex flex-col gap-4">
         <span className="eyebrow">{frontmatter.client}</span>
         {frontmatter.metric && (
-          <Metric className="text-metric text-detail">{frontmatter.metric}</Metric>
+          <Metric className="text-metric text-ink">{frontmatter.metric}</Metric>
         )}
       </div>
 

@@ -135,7 +135,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         <div className="mt-8 flex flex-col gap-4 border-b border-hairline pb-10">
           <SectionLabel className="mb-0">{frontmatter.category}</SectionLabel>
           {frontmatter.metric && (
-            <Metric className="text-metric text-detail">{frontmatter.metric}</Metric>
+            <Metric className="text-metric text-ink">{frontmatter.metric}</Metric>
           )}
           <h1 className="heading-2">{frontmatter.title}</h1>
           <p className="text-ink-muted">{frontmatter.summary}</p>
@@ -159,7 +159,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                     <p className="text-[13px] text-ink-muted">
                       {highlight.label}
                     </p>
-                    <p className="mt-2 font-display text-[24px] leading-tight text-detail">{highlight.value}</p>
+                    <p className="mt-2 font-display text-[24px] leading-tight text-ink">{highlight.value}</p>
                   </>
                 ) : (
                   highlight

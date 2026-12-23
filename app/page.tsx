@@ -116,8 +116,7 @@ export default function HomePage() {
         <div className="container-page">
           <SectionLabel>The problem</SectionLabel>
           <h2 className="heading-2 max-w-4xl">
-            You don't need more marketing.{" "}
-            <span className="text-detail sm:block">You need more clients.</span>
+            You don't need more marketing. You need more clients.
           </h2>
           <p className="mt-8 max-w-2xl text-ink-muted">
             Most small businesses post, boost a few ads, and hope. The views come and go, the DMs
@@ -136,7 +135,7 @@ export default function HomePage() {
           <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {SYSTEM_STEPS.map((step, i) => (
               <div key={step.title} className="ruled">
-                <span className="font-display text-h2-mobile text-detail">{i + 1}</span>
+                <span className="text-sm font-medium text-detail">{i + 1}</span>
                 <h3 className="heading-3">{step.title}</h3>
                 <p className="text-ink-muted">{step.description}</p>
               </div>
@@ -149,10 +148,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="on-ink section-y bg-detail">
+      <section className="on-ink section-y bg-ink">
         <div className="container-page flex flex-col items-start gap-8">
           <h2 className="heading-2 text-canvas">Do the math</h2>
-          <p className="max-w-2xl text-canvas/90">
+          <p className="max-w-2xl text-canvas/75">
             If a new client is worth $1,000 to you, 2–3 new clients a month pays for everything. The
             rest is profit.
           </p>
