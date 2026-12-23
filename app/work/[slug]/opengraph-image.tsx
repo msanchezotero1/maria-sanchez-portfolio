@@ -41,13 +41,13 @@ export default async function CaseStudyOgImage({ params }: { params: { slug: str
               marginTop: 36,
               fontFamily: "Display",
               fontSize: frontmatter.metric.length > 28 ? 52 : 84,
-              color: OG_COLORS.ink,
+              color: OG_COLORS.detail,
             }}
           >
             <WithArrows
               text={frontmatter.metric}
               size={frontmatter.metric.length > 28 ? 52 : 84}
-              color={OG_COLORS.ink}
+              color={OG_COLORS.detail}
             />
           </div>
         )}

@@ -26,7 +26,7 @@ export default function AboutPage() {
           <SectionLabel className="mb-0">About</SectionLabel>
           <h1 className="heading-1">Hi, I'm Maria</h1>
 
-          <p className="font-display text-[26px] leading-[1.3] text-ink">
+          <p className="font-display text-[26px] leading-[1.3] text-detail">
             I help small businesses get more paying clients from social media, and prove it with
             numbers.
           </p>

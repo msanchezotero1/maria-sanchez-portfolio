@@ -111,7 +111,7 @@ export default function ServicesPage() {
           <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {HOW_IT_WORKS.map((step, i) => (
               <div key={step.title} className="ruled">
-                <span className="text-sm font-medium text-detail">{i + 1}</span>
+                <span className="font-display text-h2-mobile text-detail">{i + 1}</span>
                 <h3 className="heading-3">{step.title}</h3>
                 <p className="text-ink-muted">{step.description}</p>
               </div>

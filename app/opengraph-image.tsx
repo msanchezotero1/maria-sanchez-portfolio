@@ -37,8 +37,8 @@ export default async function OpengraphImage() {
             }}
           >
             <span>More paying clients.</span>
-            <span>With the numbers</span>
-            <span>to prove it.</span>
+            <span style={{ color: OG_COLORS.detail }}>With the numbers</span>
+            <span style={{ color: OG_COLORS.detail }}>to prove it.</span>
           </div>
           <div
             style={{

@@ -11,7 +11,7 @@
     --color-hairline: 222 222 222; /* #DEDEDE quiet dividers, form borders */
     --color-cta: 198 255 0; /* #C6FF00 CTA buttons only, always with ink text */
     --color-cta-hover: 178 230 0; /* #B2E600 CTA hover/pressed */
-    --color-detail: 91 46 255; /* #5B2EFF small details: markers, link underlines, focus */
+    --color-detail: 91 46 255; /* #5B2EFF second brand color: headline accents, numbers, one full section, link underlines */
   }
 
   html {
