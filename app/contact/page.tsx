@@ -21,7 +21,7 @@ export default function ContactPage() {
     <>
       <section className="container-page pb-16 pt-16 lg:pt-24">
         <SectionLabel>Contact</SectionLabel>
-        <h1 className="heading-1 max-w-3xl">Book a free 15-minute call</h1>
+        <h1 className="heading-1 max-w-4xl">Book a free 15-minute call</h1>
         <p className="mt-6 max-w-xl text-ink-muted">
           Tell me a bit about your business and I'll get back to you within 1 business day.
         </p>
@@ -49,7 +49,7 @@ export default function ContactPage() {
             </ul>
           </div>
 
-          <div className="card sm:p-10">
+          <div>
             <ContactForm />
           </div>
         </div>

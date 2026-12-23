@@ -29,7 +29,7 @@ export default function PostCard({
           priority={priority}
         />
         {post.format === "Carousel" && (
-          <span className="absolute bottom-2 right-2 rounded-full border border-hairline bg-paper px-2.5 py-0.5 text-xs text-ink-muted">
+          <span className="absolute bottom-2 right-2 bg-canvas px-2.5 py-1 text-xs text-ink">
             {post.media.length} slides
           </span>
         )}

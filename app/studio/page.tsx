@@ -44,12 +44,12 @@ export default function StudioPage() {
         </p>
       </section>
 
-      <section className="border-y border-hairline bg-blush">
-        <div className="container-page grid grid-cols-1 divide-y divide-ink/10 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+      <section className="bg-ink">
+        <div className="container-page grid grid-cols-1 divide-y divide-canvas/20 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {HOW_I_RAN_IT.map((item) => (
             <div key={item.title} className="flex flex-col gap-2 py-8 sm:px-8 sm:py-12 lg:first:pl-0 lg:last:pr-0">
-              <h2 className="font-display text-2xl font-medium text-ink">{item.title}</h2>
-              <p className="text-sm text-ink/75">{item.description}</p>
+              <h2 className="font-display text-h3 text-canvas">{item.title}</h2>
+              <p className="text-sm text-canvas/75">{item.description}</p>
             </div>
           ))}
         </div>

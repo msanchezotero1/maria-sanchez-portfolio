@@ -106,7 +106,7 @@ export default function Lightbox({
         <button
           type="button"
           onClick={onClose}
-          className="absolute -top-10 right-0 text-sm font-medium text-cream hover:text-blush"
+          className="absolute -top-10 right-0 text-sm font-medium text-canvas hover:text-canvas/70"
           aria-label="Close"
         >
           Close
@@ -118,14 +118,14 @@ export default function Lightbox({
               type="button"
               onClick={goPrev}
               aria-label="Previous slide"
-              className="absolute left-0 z-10 px-2 py-4 text-2xl text-cream hover:text-blush"
+              className="absolute left-0 z-10 px-2 py-4 text-2xl text-canvas hover:text-canvas/70"
             >
               &#8249;
             </button>
           )}
 
           <div
-            className="relative w-full bg-paper"
+            className="relative w-full bg-ink"
             style={{ aspectRatio: `${post.width} / ${post.height}` }}
           >
             <Image
@@ -143,7 +143,7 @@ export default function Lightbox({
               type="button"
               onClick={goNext}
               aria-label="Next slide"
-              className="absolute right-0 z-10 px-2 py-4 text-2xl text-cream hover:text-blush"
+              className="absolute right-0 z-10 px-2 py-4 text-2xl text-canvas hover:text-canvas/70"
             >
               &#8250;
             </button>
@@ -151,7 +151,7 @@ export default function Lightbox({
         </div>
 
         {hasMultiple && (
-          <p className="mt-4 text-sm text-cream/80">
+          <p className="mt-4 text-sm text-canvas/80">
             {slide + 1} / {post.media.length}
           </p>
         )}

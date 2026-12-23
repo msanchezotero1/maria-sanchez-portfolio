@@ -3,8 +3,8 @@ import { pageMetadata } from "@/lib/seo";
 import { BOOKING_CTA, BOOKING_URL } from "@/lib/site";
 import Button from "@/components/Button";
 import ClosingCta from "@/components/ClosingCta";
+import Metric from "@/components/Metric";
 import SectionLabel from "@/components/SectionLabel";
-import Tag from "@/components/Tag";
 
 export const metadata: Metadata = pageMetadata({
   title: "Services",
@@ -54,7 +54,7 @@ export default function ServicesPage() {
     <>
       <section className="container-page pb-16 pt-16 lg:pt-24">
         <SectionLabel>Services</SectionLabel>
-        <h1 className="heading-1 max-w-3xl">
+        <h1 className="heading-1 max-w-5xl">
           Everything it takes to turn attention into paying clients
         </h1>
         <p className="mt-6 max-w-2xl text-ink-muted">
@@ -62,28 +62,25 @@ export default function ServicesPage() {
         </p>
       </section>
 
-      <section className="section-y section-rule">
-        <div className="container-page">
-          <div className="card flex flex-col gap-6 border-cherry sm:p-12">
-            <div className="flex flex-col gap-2">
-              <h2 className="heading-2">Growth System</h2>
-              <p className="font-mono text-metric font-medium text-cherry">From $2,000/month</p>
-              <p className="text-sm text-ink-muted">+ one-time setup in month one</p>
-            </div>
-            <p className="font-medium text-ink">
+      <section className="on-ink section-y bg-ink text-canvas">
+        <div className="container-page grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <div className="flex flex-col gap-4">
+            <h2 className="heading-2 text-canvas">Growth System</h2>
+            <Metric className="text-metric">From $2,000/month</Metric>
+            <p className="text-sm text-canvas/75">+ one-time setup in month one</p>
+          </div>
+          <div className="flex flex-col gap-8">
+            <p className="text-xl leading-snug">
               Organic video + paid ads + sales funnel, with an ROI report every month.
             </p>
-            <ul className="flex flex-col gap-3 border-t border-hairline pt-6">
+            <ul className="flex flex-col border-t border-canvas/25">
               {GROWTH_SYSTEM_INCLUDES.map((item) => (
-                <li key={item} className="flex gap-3 text-ink">
-                  <span aria-hidden="true" className="font-medium text-cherry">
-                    &#10003;
-                  </span>
+                <li key={item} className="border-b border-canvas/25 py-4">
                   {item}
                 </li>
               ))}
             </ul>
-            <p className="text-sm text-ink-muted">
+            <p className="text-sm text-canvas/75">
               3-month minimum, then month to month. Ad spend is paid directly to Meta (minimum
               $1,000/month).
             </p>
@@ -94,12 +91,12 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section-y section-rule">
+      <section className="section-y">
         <div className="container-page">
           <SectionLabel>Add-ons</SectionLabel>
-          <div className="grid gap-6 sm:grid-cols-3">
+          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-3">
             {ADD_ONS.map((addOn) => (
-              <div key={addOn.title} className="card flex flex-col gap-3">
+              <div key={addOn.title} className="ruled">
                 <h3 className="heading-3">{addOn.title}</h3>
                 <p className="text-ink-muted">{addOn.description}</p>
               </div>
@@ -111,21 +108,23 @@ export default function ServicesPage() {
       <section className="section-y section-rule">
         <div className="container-page">
           <SectionLabel>How it works</SectionLabel>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {HOW_IT_WORKS.map((step, i) => (
-              <div key={step.title} className="card flex flex-col gap-3">
-                <span className="font-mono text-sm font-medium text-cherry">{i + 1}.</span>
+              <div key={step.title} className="ruled">
+                <span className="text-sm font-medium text-detail">{i + 1}</span>
                 <h3 className="heading-3">{step.title}</h3>
                 <p className="text-ink-muted">{step.description}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-14 flex flex-col gap-4 border-t border-hairline pt-10">
+          <div className="mt-20 flex flex-col gap-5">
             <h2 className="eyebrow">Tools I work in</h2>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-x-8 gap-y-2">
               {TOOLS.map((tool) => (
-                <Tag key={tool}>{tool}</Tag>
+                <span key={tool} className="font-display text-h3 text-ink">
+                  {tool}
+                </span>
               ))}
             </div>
           </div>

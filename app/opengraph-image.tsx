@@ -18,7 +18,7 @@ export default async function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: OG_COLORS.cream,
+          background: OG_COLORS.canvas,
           padding: "64px 72px",
           gap: 64,
         }}
@@ -31,7 +31,7 @@ export default async function OpengraphImage() {
               flexDirection: "column",
               marginTop: 28,
               fontFamily: "Display",
-              fontSize: 76,
+              fontSize: 58,
               lineHeight: 1.02,
               color: OG_COLORS.ink,
             }}
@@ -49,8 +49,8 @@ export default async function OpengraphImage() {
               marginBottom: "auto",
             }}
           >
-            <div style={{ display: "flex", fontFamily: "Mono", fontSize: 36, color: OG_COLORS.cherry }}>
-              <WithArrows text="$200 → $15" size={36} color={OG_COLORS.cherry} />
+            <div style={{ display: "flex", fontFamily: "Display", fontSize: 36, color: OG_COLORS.ink }}>
+              <WithArrows text="$200 → $15" size={36} color={OG_COLORS.ink} />
             </div>
             <span style={{ fontFamily: "Sans", fontSize: 24, color: OG_COLORS.inkMuted }}>
               cost per lead on Meta ads
@@ -60,24 +60,13 @@ export default async function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", position: "relative", width: 360, height: 450, marginTop: 20 }}>
-          <div
-            style={{
-              position: "absolute",
-              top: 12,
-              left: 12,
-              width: 360,
-              height: 450,
-              border: `2px solid ${OG_COLORS.sand}`,
-              borderRadius: 8,
-            }}
-          />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={headshot}
             alt=""
             width={360}
             height={450}
-            style={{ objectFit: "cover", objectPosition: "50% 30%", borderRadius: 8 }}
+            style={{ objectFit: "cover", objectPosition: "50% 30%" }}
           />
         </div>
       </div>

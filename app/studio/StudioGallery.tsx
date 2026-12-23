@@ -36,10 +36,10 @@ export default function StudioGallery({
             type="button"
             onClick={() => setFilter(f.key)}
             aria-pressed={filter === f.key}
-            className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-150 ${
+            className={`border px-4 py-2 text-sm font-medium transition-colors duration-150 ${
               filter === f.key
-                ? "border-ink bg-ink text-cream"
-                : "border-hairline bg-paper text-ink hover:border-ink-muted"
+                ? "border-ink bg-ink text-canvas"
+                : "border-hairline bg-canvas text-ink hover:border-ink"
             }`}
           >
             {f.label}

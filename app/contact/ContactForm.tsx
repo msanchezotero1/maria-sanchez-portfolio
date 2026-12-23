@@ -49,7 +49,7 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="card text-center">
+      <div className="ruled">
         <h2 className="heading-3 mb-2">Thanks for reaching out!</h2>
         <p className="text-sm text-ink-muted">
           Your message is on its way. I'll get back to you soon.
@@ -109,7 +109,7 @@ export default function ContactForm() {
       </div>
 
       {status === "error" && (
-        <p className="text-sm text-cherry" role="alert">
+        <p className="text-sm font-medium text-ink" role="alert">
           {errorMessage}
         </p>
       )}

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import Button from "@/components/Button";
-import { BOOKING_URL } from "@/lib/site";
+import Wordmark from "@/components/Wordmark";
+import { BOOKING_URL, SITE_NAME } from "@/lib/site";
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -20,10 +21,10 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-cream">
+    <header className="sticky top-0 z-50 border-b border-hairline bg-canvas">
       <div className="container-page flex h-20 items-center justify-between gap-6">
-        <Link href="/" className="font-display text-[22px] font-medium text-ink">
-          Maria Sanchez Otero
+        <Link href="/" aria-label={`MSO & Co., ${SITE_NAME}`} className="text-ink">
+          <Wordmark className="text-[26px]" />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
@@ -37,7 +38,7 @@ export default function Nav() {
                 aria-current={isActive ? "page" : undefined}
                 className={`text-sm transition-colors duration-150 ${
                   isActive
-                    ? "text-ink underline decoration-cherry decoration-1 underline-offset-8"
+                    ? "text-ink underline decoration-detail decoration-2 underline-offset-8"
                     : "text-ink-muted hover:text-ink"
                 }`}
               >
@@ -54,7 +55,7 @@ export default function Nav() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-btn border border-hairline md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-btn border border-ink md:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
         >
@@ -68,7 +69,7 @@ export default function Nav() {
       </div>
 
       {open && (
-        <nav className="border-t border-hairline bg-cream md:hidden">
+        <nav className="border-t border-hairline bg-canvas md:hidden">
           <div className="container-page flex flex-col gap-1 py-4">
             {LINKS.map((link) => (
               <Link

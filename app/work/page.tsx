@@ -25,7 +25,7 @@ export default function WorkPage() {
         </p>
       </section>
 
-      <section className="container-page flex flex-col gap-6 pb-16 pt-8 lg:pb-24">
+      <section className="container-page pb-20 pt-8 lg:pb-32">
         {caseStudies.map((caseStudy) => (
           <CaseStudyCard key={caseStudy.slug} caseStudy={caseStudy} />
         ))}

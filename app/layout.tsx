@@ -10,14 +10,13 @@ import "./globals.css";
 // Fonts are self-hosted from app/fonts (latin subset, from Fontsource, SIL OFL)
 // so builds never depend on fetching Google Fonts.
 
-// Headlines and wordmark.
-const cormorant = localFont({
+// Headlines, numbers and wordmark. Variable weight and optical size, so the
+// thin strokes get finer as the text gets bigger.
+const bodoni = localFont({
   variable: "--font-display",
   src: [
-    { path: "./fonts/cormorant-garamond-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/cormorant-garamond-latin-400-italic.woff2", weight: "400", style: "italic" },
-    { path: "./fonts/cormorant-garamond-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/cormorant-garamond-latin-500-italic.woff2", weight: "500", style: "italic" },
+    { path: "./fonts/bodoni-moda-latin-opsz-normal.woff2", weight: "400 900", style: "normal" },
+    { path: "./fonts/bodoni-moda-latin-opsz-italic.woff2", weight: "400 900", style: "italic" },
   ],
 });
 
@@ -27,15 +26,6 @@ const inter = localFont({
   src: [
     { path: "./fonts/inter-latin-400-normal.woff2", weight: "400", style: "normal" },
     { path: "./fonts/inter-latin-500-normal.woff2", weight: "500", style: "normal" },
-  ],
-});
-
-// Metrics, stats and data labels.
-const plexMono = localFont({
-  variable: "--font-mono",
-  src: [
-    { path: "./fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/ibm-plex-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
   ],
 });
 
@@ -128,8 +118,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable} ${plexMono.variable}`}>
-      <body className="flex min-h-screen flex-col bg-cream font-sans text-ink">
+    <html lang="en" className={`${bodoni.variable} ${inter.variable}`}>
+      <body className="flex min-h-screen flex-col bg-canvas font-sans text-ink">
         {/*
           GA4 placeholder — see components/Analytics.tsx for setup instructions.
           Once NEXT_PUBLIC_GA_MEASUREMENT_ID is set, this loads the gtag.js

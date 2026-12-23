@@ -9,31 +9,26 @@ export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
 export const OG_COLORS = {
-  cream: "#F6F1E8",
-  paper: "#FBF8F2",
-  ink: "#1A1615",
-  inkMuted: "#6B615A",
-  cherry: "#6E1E2A",
-  blush: "#EADBD3",
-  sand: "#D9C7B0",
-  hairline: "#E2D7C7",
+  canvas: "#FFFFFF",
+  ink: "#0A0A0A",
+  inkMuted: "#595959",
+  detail: "#5B2EFF",
+  hairline: "#DEDEDE",
 };
 
 const FONT_DIR = path.join(process.cwd(), "lib", "og-fonts");
 
 export async function loadOgFonts() {
-  const [display, sans, sansMedium, mono] = await Promise.all([
-    readFile(path.join(FONT_DIR, "cormorant-garamond-latin-500-normal.woff")),
+  const [display, sans, sansMedium] = await Promise.all([
+    readFile(path.join(FONT_DIR, "bodoni-moda-latin-400-normal.woff")),
     readFile(path.join(FONT_DIR, "inter-latin-400-normal.woff")),
     readFile(path.join(FONT_DIR, "inter-latin-500-normal.woff")),
-    readFile(path.join(FONT_DIR, "ibm-plex-mono-latin-500-normal.woff")),
   ]);
 
   return [
-    { name: "Display", data: display, weight: 500 as const, style: "normal" as const },
+    { name: "Display", data: display, weight: 400 as const, style: "normal" as const },
     { name: "Sans", data: sans, weight: 400 as const, style: "normal" as const },
     { name: "Sans", data: sansMedium, weight: 500 as const, style: "normal" as const },
-    { name: "Mono", data: mono, weight: 500 as const, style: "normal" as const },
   ];
 }
 
@@ -42,7 +37,7 @@ export async function loadHeadshot() {
   return `data:image/jpeg;base64,${file.toString("base64")}`;
 }
 
-/** Small uppercase label, matching the site's `.eyebrow` style. */
+/** Small label, matching the site's `.eyebrow` style. */
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <div
@@ -50,8 +45,6 @@ export function Eyebrow({ children }: { children: React.ReactNode }) {
         fontFamily: "Sans",
         fontWeight: 500,
         fontSize: 22,
-        letterSpacing: 3,
-        textTransform: "uppercase",
         color: OG_COLORS.inkMuted,
       }}
     >
@@ -82,8 +75,7 @@ export function OgFooter({ right }: { right: string }) {
           style={{
             width: 14,
             height: 14,
-            borderRadius: 7,
-            background: OG_COLORS.cherry,
+            background: OG_COLORS.detail,
           }}
         />
         <span style={{ color: OG_COLORS.ink, fontWeight: 500 }}>Maria Sanchez Otero</span>

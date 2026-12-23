@@ -5,15 +5,13 @@
 @layer base {
   /* Brand tokens. RGB channels so Tailwind can apply opacity; hex alongside. */
   :root {
-    --color-cream: 246 241 232; /* #F6F1E8 page background */
-    --color-paper: 251 248 242; /* #FBF8F2 cards, tiles, form fields */
-    --color-ink: 26 22 21; /* #1A1615 primary text, headlines */
-    --color-ink-muted: 107 97 90; /* #6B615A supporting text, nav, captions */
-    --color-cherry: 110 30 42; /* #6E1E2A brand: buttons, accents, links */
-    --color-cherry-deep: 82 21 32; /* #521520 cherry hover/pressed */
-    --color-blush: 234 219 211; /* #EADBD3 metric strip, tags, quotes */
-    --color-sand: 217 199 176; /* #D9C7B0 decorative frames */
-    --color-hairline: 226 215 199; /* #E2D7C7 1px borders and dividers */
+    --color-canvas: 255 255 255; /* #FFFFFF page background */
+    --color-ink: 10 10 10; /* #0A0A0A text, rules, full black sections */
+    --color-ink-muted: 89 89 89; /* #595959 supporting text */
+    --color-hairline: 222 222 222; /* #DEDEDE quiet dividers, form borders */
+    --color-cta: 198 255 0; /* #C6FF00 CTA buttons only, always with ink text */
+    --color-cta-hover: 178 230 0; /* #B2E600 CTA hover/pressed */
+    --color-detail: 91 46 255; /* #5B2EFF small details: markers, link underlines, focus */
   }
 
   html {
@@ -21,14 +19,30 @@
   }
 
   body {
-    @apply bg-cream font-sans text-base text-ink antialiased;
+    @apply bg-canvas font-sans text-base text-ink antialiased;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display font-medium normal-case text-ink;
+    @apply font-display font-normal normal-case text-ink;
+  }
+
+  /* Bodoni's thinnest strokes disappear on screens at its automatic optical
+     size (hyphens and slashes go first), so the size is pinned lower. */
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-variation-settings: "opsz" 11;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
   p {
@@ -41,7 +55,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--color-cherry));
+    outline: 2px solid rgb(var(--color-detail));
     outline-offset: 2px;
   }
 }
@@ -49,11 +63,11 @@
 @layer components {
   .container-page {
     @apply mx-auto w-full px-5 sm:px-10;
-    max-width: calc(1120px + 5rem);
+    max-width: calc(1200px + 5rem);
   }
 
   .section-y {
-    @apply py-16 lg:py-24;
+    @apply py-20 lg:py-32;
   }
 
   .section-rule {
@@ -62,19 +76,21 @@
 
   /* Type scale */
   .heading-1 {
-    @apply font-display text-hero-mobile font-medium text-ink lg:text-hero;
+    @apply font-display text-hero-mobile font-normal text-ink lg:text-hero;
+    font-variation-settings: "opsz" 24;
   }
 
   .heading-2 {
-    @apply font-display text-h2-mobile font-medium text-ink lg:text-h2;
+    @apply font-display text-h2-mobile font-normal text-ink lg:text-h2;
+    font-variation-settings: "opsz" 18;
   }
 
   .heading-3 {
-    @apply font-display text-h3 font-medium text-ink;
+    @apply font-display text-h3 font-normal text-ink;
   }
 
   .eyebrow {
-    @apply font-sans text-xs font-medium uppercase tracking-[0.12em] text-ink-muted;
+    @apply font-sans text-sm font-medium text-ink-muted;
   }
 
   /* Buttons and links (see components/Button.tsx) */
@@ -89,32 +105,29 @@
   }
 
   .btn-primary {
-    @apply border-cherry bg-cherry text-cream hover:border-cherry-deep hover:bg-cherry-deep active:bg-cherry-deep;
+    @apply border-cta bg-cta text-ink hover:border-cta-hover hover:bg-cta-hover active:bg-cta-hover;
   }
 
   .btn-secondary {
-    @apply border-ink bg-transparent text-ink hover:bg-ink hover:text-cream;
+    @apply border-ink bg-transparent text-ink hover:bg-ink hover:text-canvas;
   }
 
   .link {
-    @apply font-medium text-cherry underline decoration-1 underline-offset-4 transition-colors duration-150 hover:text-cherry-deep;
+    @apply font-medium text-ink underline decoration-detail decoration-2 underline-offset-[6px] transition-colors duration-150 hover:text-detail;
   }
 
-  .card {
-    @apply rounded-card border border-hairline bg-paper p-8 transition-colors duration-150;
-  }
-
-  .card-hover {
-    @apply hover:border-ink-muted;
+  /* Column that hangs from a black rule. Replaces boxed cards. */
+  .ruled {
+    @apply flex flex-col gap-4 border-t border-ink pt-6;
   }
 
   .field {
-    @apply rounded-btn border border-hairline bg-paper px-4 py-3 text-sm text-ink transition-colors placeholder:text-ink-muted/70 focus:border-cherry focus:outline-none;
+    @apply rounded-btn border border-ink/30 bg-canvas px-4 py-3 text-sm text-ink transition-colors placeholder:text-ink-muted focus:border-ink focus:outline-none;
   }
 
-  /* On the inverted (ink) closing section a cherry ring would disappear */
+  /* On the inverted (ink) closing section a violet ring would disappear */
   .on-ink :focus-visible {
-    outline-color: rgb(var(--color-cream));
+    outline-color: rgb(var(--color-canvas));
   }
 }
 

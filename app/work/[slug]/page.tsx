@@ -7,6 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import ClosingCta from "@/components/ClosingCta";
 import JsonLd from "@/components/JsonLd";
+import Metric from "@/components/Metric";
 import SectionLabel from "@/components/SectionLabel";
 import Tag from "@/components/Tag";
 
@@ -49,7 +50,7 @@ const mdxComponents = {
     <ol className="mb-4 ml-5 list-decimal space-y-1.5 text-ink-muted" {...props} />
   ),
   blockquote: (props: React.ComponentProps<"blockquote">) => (
-    <blockquote className="mb-6 rounded-card bg-blush px-6 py-5 font-display text-2xl italic leading-snug text-ink" {...props} />
+    <blockquote className="mb-6 border-l-2 border-detail pl-6 font-display text-2xl italic leading-snug text-ink" {...props} />
   ),
   a: (props: React.ComponentProps<"a">) => (
     <a
@@ -134,14 +135,14 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         <div className="mt-8 flex flex-col gap-4 border-b border-hairline pb-10">
           <SectionLabel className="mb-0">{frontmatter.category}</SectionLabel>
           {frontmatter.metric && (
-            <p className="font-mono text-metric font-medium text-cherry">{frontmatter.metric}</p>
+            <Metric className="text-metric text-ink">{frontmatter.metric}</Metric>
           )}
           <h1 className="heading-2">{frontmatter.title}</h1>
           <p className="text-ink-muted">{frontmatter.summary}</p>
-          <p className="text-sm font-medium text-ink-muted">{metaLine}</p>
+          <p className="text-sm text-ink-muted">{metaLine}</p>
 
           {frontmatter.tags && frontmatter.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 pt-1">
+            <div className="flex flex-wrap gap-x-5 gap-y-1">
               {frontmatter.tags.map((tag) => (
                 <Tag key={tag}>{tag}</Tag>
               ))}
@@ -150,15 +151,15 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         </div>
 
         {frontmatter.highlights && frontmatter.highlights.length > 0 && (
-          <div className="grid gap-4 border-b border-hairline py-10 sm:grid-cols-3">
+          <div className="grid gap-x-8 gap-y-8 border-b border-hairline py-10 sm:grid-cols-3">
             {frontmatter.highlights.map((highlight, i) => (
-              <div key={i} className="rounded-card bg-blush p-5 font-mono text-sm text-ink">
+              <div key={i} className="border-t border-ink pt-4 text-sm text-ink">
                 {isMetric(highlight) ? (
                   <>
-                    <p className="font-mono text-xs text-ink/75">
+                    <p className="text-[13px] text-ink-muted">
                       {highlight.label}
                     </p>
-                    <p className="mt-2 font-mono text-metric font-medium text-cherry">{highlight.value}</p>
+                    <p className="mt-2 font-display text-[24px] leading-tight text-ink">{highlight.value}</p>
                   </>
                 ) : (
                   highlight
@@ -179,12 +180,12 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         {next && next.slug !== params.slug && (
           <Link
             href={`/work/${next.slug}`}
-            className="card card-hover group mt-16 flex flex-col gap-2"
+            className="ruled group mt-20"
           >
             <span className="eyebrow">
               Next result &rarr;
             </span>
-            <span className="heading-3 transition-colors duration-150 group-hover:text-cherry">
+            <span className="heading-3 underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-150 group-hover:decoration-detail">
               {next.frontmatter.title}
             </span>
           </Link>

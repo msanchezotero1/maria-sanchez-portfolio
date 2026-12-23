@@ -27,7 +27,7 @@ export default async function CaseStudyOgImage({ params }: { params: { slug: str
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          background: OG_COLORS.cream,
+          background: OG_COLORS.canvas,
           padding: "64px 72px",
         }}
       >
@@ -39,18 +39,15 @@ export default async function CaseStudyOgImage({ params }: { params: { slug: str
               display: "flex",
               alignSelf: "flex-start",
               marginTop: 36,
-              padding: "14px 24px",
-              background: OG_COLORS.blush,
-              borderRadius: 8,
-              fontFamily: "Mono",
-              fontSize: frontmatter.metric.length > 28 ? 34 : 44,
-              color: OG_COLORS.cherry,
+              fontFamily: "Display",
+              fontSize: frontmatter.metric.length > 28 ? 52 : 84,
+              color: OG_COLORS.ink,
             }}
           >
             <WithArrows
               text={frontmatter.metric}
-              size={frontmatter.metric.length > 28 ? 34 : 44}
-              color={OG_COLORS.cherry}
+              size={frontmatter.metric.length > 28 ? 52 : 84}
+              color={OG_COLORS.ink}
             />
           </div>
         )}
@@ -60,9 +57,9 @@ export default async function CaseStudyOgImage({ params }: { params: { slug: str
             display: "flex",
             marginTop: 32,
             marginBottom: "auto",
-            fontFamily: "Display",
-            fontSize: title.length > 48 ? 60 : title.length > 30 ? 64 : 72,
-            lineHeight: 1.05,
+            fontFamily: "Sans",
+            fontSize: title.length > 48 ? 40 : 46,
+            lineHeight: 1.2,
             color: OG_COLORS.ink,
             maxWidth: 1056,
           }}

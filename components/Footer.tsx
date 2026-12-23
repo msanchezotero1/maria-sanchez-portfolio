@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Wordmark from "@/components/Wordmark";
 import { LINKEDIN_URL } from "@/lib/site";
 
 const LINKS = [
@@ -12,10 +13,11 @@ const LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-hairline bg-cream text-[13px] text-ink-muted">
-      <div className="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-1">
-          <span className="font-medium text-ink">
+    <footer className="on-ink border-t border-canvas/20 bg-ink text-sm text-canvas/70">
+      <div className="container-page flex flex-col gap-6 py-14 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-2">
+          <Wordmark className="mb-3 text-[32px] text-canvas" />
+          <span className="text-canvas">
             Maria Sanchez Otero · Growth marketing for small businesses · EN / ES
           </span>
           <span>&copy; 2026 Maria Sanchez Otero. All rights reserved.</span>
@@ -26,7 +28,7 @@ export default function Footer() {
               key={link.label}
               href={link.href}
               {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="transition-colors duration-150 hover:text-ink"
+              className="transition-colors duration-150 hover:text-canvas"
             >
               {link.label}
             </Link>

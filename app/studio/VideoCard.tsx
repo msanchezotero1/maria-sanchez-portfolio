@@ -41,7 +41,7 @@ export default function VideoCard({
               priority={priority}
             />
             <span className="absolute inset-0 flex items-center justify-center bg-ink/10 transition-colors group-hover:bg-ink/20">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-paper text-ink">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-canvas text-ink">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
                   <path d="M4 2.5v13l12-6.5-12-6.5z" />
                 </svg>

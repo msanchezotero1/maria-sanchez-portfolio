@@ -18,14 +18,14 @@ export default function CtaBanner({
   return (
     <section className="on-ink section-y bg-ink">
       <div className="container-page flex flex-col items-start gap-8">
-        <h2 className="heading-2 max-w-2xl text-cream">{title}</h2>
-        {body && <p className="max-w-xl text-cream/80">{body}</p>}
+        <h2 className="heading-2 max-w-4xl text-canvas">{title}</h2>
+        {body && <p className="max-w-xl text-canvas/75">{body}</p>}
         <div className="flex flex-wrap items-center gap-6">
           <Button href={primary.href}>{primary.label}</Button>
           {secondary && (
             <Link
               href={secondary.href}
-              className="text-sm font-medium text-cream underline decoration-1 underline-offset-4 transition-colors duration-150 hover:text-blush"
+              className="text-sm font-medium text-canvas underline decoration-1 underline-offset-4 transition-colors duration-150 hover:text-canvas/70"
             >
               {secondary.label}
             </Link>

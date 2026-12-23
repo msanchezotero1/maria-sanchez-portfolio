@@ -6,6 +6,7 @@ import Button, { TextLink } from "@/components/Button";
 import CaseStudyCard from "@/components/CaseStudyCard";
 import ClosingCta from "@/components/ClosingCta";
 import Headshot from "@/components/Headshot";
+import Metric from "@/components/Metric";
 import SectionLabel from "@/components/SectionLabel";
 
 export const metadata: Metadata = pageMetadata({
@@ -16,9 +17,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
-// `accent` renders the figure in cherry. Keep it on the single headline result.
 const PROOF_POINTS = [
-  { figure: "$200 → $15", label: "cost per lead on Meta ads", accent: true },
+  { figure: "$200 → $15", label: "cost per lead on Meta ads" },
   { figure: "~80%", label: "less manual work with AI automation" },
   { figure: "EN / ES", label: "bilingual content and campaigns" },
 ];
@@ -71,12 +71,12 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="container-page grid items-center gap-12 py-16 lg:grid-cols-[1fr_340px] lg:gap-20 lg:py-24">
+      <section className="container-page grid items-center gap-12 py-14 lg:grid-cols-[1fr_380px] lg:gap-16 lg:py-24">
         <div className="flex flex-col items-start gap-8">
-          <p className="eyebrow">Growth marketing for small businesses · EN / ES</p>
+          <SectionLabel className="mb-0">Growth marketing for small businesses, in English and Spanish</SectionLabel>
           <h1 className="heading-1">
             <span className="hero-line block">More paying clients.</span>
-            <span className="hero-line block font-normal italic text-cherry">
+            <span className="hero-line block italic">
               With the numbers to prove it.
             </span>
           </h1>
@@ -91,25 +91,22 @@ export default function HomePage() {
         </div>
 
         <Headshot
-          sizes="(min-width: 1024px) 340px, 280px"
-          className="order-first mx-auto w-full max-w-[200px] sm:max-w-[280px] lg:order-none lg:max-w-[340px]"
+          sizes="(min-width: 1024px) 380px, 280px"
+          className="w-full max-w-[280px] lg:max-w-[380px]"
         />
       </section>
 
-      <section className="border-y border-hairline bg-blush">
-        <div className="container-page grid grid-cols-1 divide-y divide-ink/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <section className="bg-ink">
+        <div className="container-page grid grid-cols-1 divide-y divide-canvas/20 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {PROOF_POINTS.map((point) => (
             <div
               key={point.label}
-              className="flex flex-col gap-2 py-8 sm:px-8 sm:py-10 sm:first:pl-0 sm:last:pr-0"
+              className="flex flex-col gap-4 py-10 sm:px-8 sm:py-16 sm:first:pl-0 sm:last:pr-0"
             >
-              <span
-                className={`font-mono text-metric font-medium ${point.accent ? "text-cherry" : "text-ink"}`}
-              >
+              <Metric className="whitespace-nowrap text-[44px] leading-none text-canvas lg:text-[60px]">
                 {point.figure}
-              </span>
-              {/* ink at 75% rather than ink-muted: keeps 12px labels above 4.5:1 on blush */}
-              <span className="font-mono text-xs text-ink/75">{point.label}</span>
+              </Metric>
+              <span className="text-[15px] text-canvas/75">{point.label}</span>
             </div>
           ))}
         </div>
@@ -118,10 +115,10 @@ export default function HomePage() {
       <section className="section-y">
         <div className="container-page">
           <SectionLabel>The problem</SectionLabel>
-          <h2 className="heading-2 max-w-3xl">
+          <h2 className="heading-2 max-w-4xl">
             You don't need more marketing. You need more clients.
           </h2>
-          <p className="mt-6 max-w-2xl text-ink-muted">
+          <p className="mt-8 max-w-2xl text-ink-muted">
             Most small businesses post, boost a few ads, and hope. The views come and go, the DMs
             pile up, and nobody can tell you what actually brought in revenue. Attention without a
             system isn't money.
@@ -132,29 +129,29 @@ export default function HomePage() {
       <section className="section-y section-rule">
         <div className="container-page">
           <SectionLabel>How I get you clients</SectionLabel>
-          <h2 className="heading-2 mb-12 max-w-3xl">
+          <h2 className="heading-2 mb-16 max-w-4xl">
             One system, from first view to booked appointment
           </h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {SYSTEM_STEPS.map((step, i) => (
-              <div key={step.title} className="card flex flex-col gap-3">
-                <span className="font-mono text-sm font-medium text-cherry">0{i + 1}</span>
+              <div key={step.title} className="ruled">
+                <span className="text-sm font-medium text-detail">{i + 1}</span>
                 <h3 className="heading-3">{step.title}</h3>
                 <p className="text-ink-muted">{step.description}</p>
               </div>
             ))}
           </div>
-          <p className="mt-8 rounded-card bg-blush px-6 py-5 font-medium text-ink">
+          <p className="mt-20 max-w-4xl font-display text-[26px] leading-[1.35] text-ink lg:text-[32px]">
             Every month: a simple ROI report. Leads, booked appointments, revenue, and what each
             dollar brought back.
           </p>
         </div>
       </section>
 
-      <section className="section-y section-rule">
-        <div className="container-page flex flex-col items-start gap-6">
-          <h2 className="heading-2">Do the math</h2>
-          <p className="max-w-2xl text-ink-muted">
+      <section className="on-ink section-y bg-ink">
+        <div className="container-page flex flex-col items-start gap-8">
+          <h2 className="heading-2 text-canvas">Do the math</h2>
+          <p className="max-w-2xl text-canvas/75">
             If a new client is worth $1,000 to you, 2–3 new clients a month pays for everything. The
             rest is profit.
           </p>
@@ -163,16 +160,16 @@ export default function HomePage() {
       </section>
 
       {featuredCaseStudies.length > 0 && (
-        <section className="section-y section-rule">
+        <section className="section-y">
           <div className="container-page">
             <SectionLabel>Results</SectionLabel>
-            <h2 className="heading-2 mb-10">Real work, real numbers</h2>
-            <div className="flex flex-col gap-6">
+            <h2 className="heading-2 mb-14">Real work, real numbers</h2>
+            <div className="flex flex-col border-b border-ink">
               {featuredCaseStudies.map((caseStudy) => (
                 <CaseStudyCard key={caseStudy.slug} caseStudy={caseStudy} />
               ))}
             </div>
-            <Button href="/work" variant="secondary" className="mt-10">
+            <Button href="/work" variant="secondary" className="mt-12">
               View all results
             </Button>
           </div>
@@ -181,10 +178,10 @@ export default function HomePage() {
 
       <section className="section-y section-rule">
         <div className="container-page">
-          <h2 className="heading-2 mb-12">Why work with me</h2>
-          <div className="grid gap-6 sm:grid-cols-3">
+          <h2 className="heading-2 mb-16">Why work with me</h2>
+          <div className="grid gap-x-8 gap-y-12 sm:grid-cols-3">
             {WHY_ME.map((point) => (
-              <div key={point.title} className="card flex flex-col gap-3">
+              <div key={point.title} className="ruled">
                 <h3 className="heading-3">{point.title}</h3>
                 <p className="text-ink-muted">{point.description}</p>
               </div>
