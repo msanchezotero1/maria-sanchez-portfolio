@@ -10,22 +10,22 @@ import "./globals.css";
 // Fonts are self-hosted from app/fonts (latin subset, from Fontsource, SIL OFL)
 // so builds never depend on fetching Google Fonts.
 
-// Headlines, numbers and wordmark. Variable weight and optical size, so the
-// thin strokes get finer as the text gets bigger.
-const bodoni = localFont({
+// Headlines, numbers and wordmark. The family only has one weight (400).
+const dmSerif = localFont({
   variable: "--font-display",
   src: [
-    { path: "./fonts/bodoni-moda-latin-opsz-normal.woff2", weight: "400 900", style: "normal" },
-    { path: "./fonts/bodoni-moda-latin-opsz-italic.woff2", weight: "400 900", style: "italic" },
+    { path: "./fonts/dm-serif-display-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/dm-serif-display-latin-400-italic.woff2", weight: "400", style: "italic" },
   ],
 });
 
 // Body and UI.
-const inter = localFont({
+const dmSans = localFont({
   variable: "--font-sans",
   src: [
-    { path: "./fonts/inter-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/inter-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/dm-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/dm-sans-latin-400-italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/dm-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
   ],
 });
 
@@ -118,7 +118,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${bodoni.variable} ${inter.variable}`}>
+    <html lang="en" className={`${dmSerif.variable} ${dmSans.variable}`}>
       <body className="flex min-h-screen flex-col bg-canvas font-sans text-ink">
         {/*
           GA4 placeholder — see components/Analytics.tsx for setup instructions.

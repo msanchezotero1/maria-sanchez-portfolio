@@ -29,16 +29,6 @@
     @apply font-display font-normal normal-case text-ink;
   }
 
-  /* Bodoni's thinnest strokes disappear on screens at its automatic optical
-     size (hyphens and slashes go first), so the size is pinned lower. */
-  h1,
-  h2,
-  h3,
-  h4,
-  .font-display {
-    font-variation-settings: "opsz" 11;
-  }
-
   h1,
   h2,
   h3 {
@@ -77,12 +67,10 @@
   /* Type scale */
   .heading-1 {
     @apply font-display text-hero-mobile font-normal text-ink lg:text-hero;
-    font-variation-settings: "opsz" 24;
   }
 
   .heading-2 {
     @apply font-display text-h2-mobile font-normal text-ink lg:text-h2;
-    font-variation-settings: "opsz" 18;
   }
 
   .heading-3 {

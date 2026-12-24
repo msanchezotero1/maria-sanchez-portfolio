@@ -20,9 +20,9 @@ const FONT_DIR = path.join(process.cwd(), "lib", "og-fonts");
 
 export async function loadOgFonts() {
   const [display, sans, sansMedium] = await Promise.all([
-    readFile(path.join(FONT_DIR, "bodoni-moda-latin-400-normal.woff")),
-    readFile(path.join(FONT_DIR, "inter-latin-400-normal.woff")),
-    readFile(path.join(FONT_DIR, "inter-latin-500-normal.woff")),
+    readFile(path.join(FONT_DIR, "dm-serif-display-latin-400-normal.woff")),
+    readFile(path.join(FONT_DIR, "dm-sans-latin-400-normal.woff")),
+    readFile(path.join(FONT_DIR, "dm-sans-latin-500-normal.woff")),
   ]);
 
   return [
