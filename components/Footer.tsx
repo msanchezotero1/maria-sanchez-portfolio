@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Wordmark from "@/components/Wordmark";
+import { LogoStacked } from "@/components/Logo";
 import { LINKEDIN_URL } from "@/lib/site";
 
 const LINKS = [
@@ -16,7 +16,9 @@ export default function Footer() {
     <footer className="on-ink border-t border-canvas/20 bg-ink text-sm text-canvas/70">
       <div className="container-page flex flex-col gap-6 py-14 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-2">
-          <Wordmark className="mb-3 text-[32px] text-canvas" />
+          <div className="mb-6">
+            <LogoStacked className="h-44" />
+          </div>
           <span className="text-canvas">
             Maria Sanchez Otero · Growth marketing for small businesses · EN / ES
           </span>

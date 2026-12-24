@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#0A0A0A"/>
-  <text x="32" y="46" text-anchor="middle" font-family="'Bodoni 72', Didot, Georgia, serif" font-size="42" fill="#FFFFFF">M</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="450 190 1100 1100">
+  <rect x="450" y="190" width="1100" height="1100" fill="#0A0A0A"/>
+  <path fill="#FFFFFF" d="M725 860h150v320h-150zM925 660h150v520h-150zM1125 460h150v720h-150z"/>
+  <circle cx="1200" cy="360" r="70" fill="#C6FF00"/>
 </svg>

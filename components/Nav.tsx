@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import Button from "@/components/Button";
-import Wordmark from "@/components/Wordmark";
+import { LogoHorizontal } from "@/components/Logo";
 import { BOOKING_URL, SITE_NAME } from "@/lib/site";
 
 const LINKS = [
@@ -23,8 +23,8 @@ export default function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-hairline bg-canvas">
       <div className="container-page flex h-20 items-center justify-between gap-6">
-        <Link href="/" aria-label={`MSO & Co., ${SITE_NAME}`} className="text-ink">
-          <Wordmark className="text-[26px]" />
+        <Link href="/" aria-label={`MSO & Co Studio, ${SITE_NAME}`} className="text-ink">
+          <LogoHorizontal />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
